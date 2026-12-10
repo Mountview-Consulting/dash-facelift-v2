@@ -10,19 +10,29 @@
     --ag-header-background-color: var(--light);
     --ag-header-text-color: var(--dark);
 
-    --ag-wrapper-border: 1px solid #dee2e6;
+    // Borders: one colour for the outer border and every border inside
+    --ag-border-color: #dee2e6;
+    --ag-wrapper-border: 1px solid var(--ag-border-color);
     --ag-wrapper-border-radius: .25rem;
 
     --ag-cell-text-color: var(--dark);
 
+    // Spacing. AG Grid has no vertical cell padding: the row height sets it,
+    // and text sits centred in the row. Heights are read when the grid is
+    // created, so a change shows after a page reload.
+    --ag-cell-horizontal-padding: .75rem;
+    --ag-row-height: 40px;
+    --ag-header-height: 44px;
+
+    // Small: add .ag-theme-dash-sm next to .ag-theme-dash on the grid element
+    &.ag-theme-dash-sm {
+        --ag-font-size: 0.8rem;
+        --ag-cell-horizontal-padding: .5rem;
+        --ag-row-height: 36px;   // matches the rowHeight the dashboard's grid setup passes
+        --ag-header-height: 34px;
+    }
+
     .ag-floating-bottom {
         --ag-data-background-color: var(--light);
     }
-
-//     --ag-row-group-indent-size: 1rem;
-
-//     .ag-floating-bottom-viewport,
-//     .ag-floating-bottom-viewport .ag-row {
-//         background-color: var(--ag-header-background-color);
-//     }
 }

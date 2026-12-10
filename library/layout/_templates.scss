@@ -5,7 +5,8 @@
 @use '../abstracts/breakpoints' as bp;
 
 // Default template — centred, max-width container
-body.page-template-default {
+body.page-template-default,
+body.page-template-restaurant {
     #mv-dash-content {
         @include bp.up(lg)   { max-width: 960px; }
         @include bp.up(xl)   { max-width: 1140px; }
@@ -17,6 +18,8 @@ body.page-template-default {
         margin: 0 !important;
     }
 }
+
+
 
 // Frameless template — full width, no overrides yet
 // .page-template-frameless {}

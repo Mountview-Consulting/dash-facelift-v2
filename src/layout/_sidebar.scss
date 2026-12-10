@@ -33,6 +33,8 @@
         width: var(--t-sidebar-width) !important;
     }
 
+    
+
     // Below md: full-width overlay on top of the content (_main.scss stops
     // offsetting the content at the same breakpoint)
     @include bp.down(md) {
@@ -42,20 +44,36 @@
         }
     }
 
+    nav {
+        ul {
+            list-style: none;
+            position: relative;
+            color: var(--t-sidebar-text-color);
+        }
+    }
+
+    // reset the background colour on the li
+    ul.sub-menu .nav-item,
+    .nav-item.active,
+    .nav-item .sub-menu {
+        background-color: unset;
+        color: inherit;
+    }
+
     .nav-item {
-        font-size: var(--t-sidebar-font-size);
 
         .nav-link {
-            padding: 0.3rem 0.5rem;
-            display: flex;
-            font-size: inherit !important;
-            font-weight: 400 !important;
+            font-size: calc(var(--t-sidebar-font-size) * 1);
             color: var(--t-sidebar-text-color);
-            border-radius: 0;
-            margin-bottom: .2rem;
+            display: flex;
+            font-weight: 400;
+            padding: .3rem .5rem;
 
-            > .fa {
-                margin-top: 0.25em;
+            i {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
             }
 
             &:hover {
@@ -65,42 +83,156 @@
         }
 
         &.active {
-            background-color: transparent !important;
-
             > .nav-link {
                 background-color: var(--t-sidebar-active-bg-color);
                 color: var(--t-sidebar-active-text-color);
                 border-left: var(--t-sidebar-active-border-color) solid var(--t-sidebar-active-border-width);
                 padding-left: calc(0.5rem - var(--t-sidebar-active-border-width));
-            }
-        }
 
-        .sub-menu {
-            background-color: transparent !important;
-            padding-left: 0;
-            list-style: none;
-
-            > .nav-item {
-                margin: 0;
-                > .nav-link {
-                    padding-left: 1.5rem;
+                i {
+                    color: var(--t-sidebar-active-border-color);
                 }
             }
         }
+    }
 
-        // Items after the split are pushed to the bottom of the sidebar
-        &.menu-item-is-split {
-            margin-top: 1rem;
 
-            @include bp.up(sm) {
-                margin-top: auto;
+    ul.sub-menu {
+        padding-left: 1rem;
+
+        &:before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            height: calc(100% - 0.8rem);
+            width: 1px;
+            background: currentColor;
+        }
+
+        .nav-item {
+            position: relative;
+            padding-left: 1rem;
+
+            &:before {
+                content: '';
+                position: absolute;
+                top: calc(50% - 0.5px);
+                left: 0;
+                height: 1px;
+                width: 0.5rem;
+                background: currentColor;
             }
+            
+            .nav-link {
+                font-size: calc(var(--t-sidebar-font-size) * 0.85);
+                display: block;
+                font-weight: 300;                
 
-            .nav-link,
-            ~ .nav-item .nav-link {
-                font-weight: bold !important;
-                font-size: calc(var(--t-sidebar-font-size) * 0.9) !important;
+                i {
+                    display: none;
+                }
+
+                span {
+                    margin-left: 0!important;
+                }
             }
         }
     }
+    
+        // // other levels
+        // .nav-item {
+        //     font-size: calc(var(--t-sidebar-font-size) * 0.95);
+
+        //     .nav-link {
+        //         color: var(--t-sidebar-text-color);
+        //         font-weight: 300 !important;
+        //         display: flex;
+        //         padding: .3rem .5rem;
+
+        //         > i {
+        //             display: none;
+        //         }
+        //     }
+        // }
+
+        // first level
+        // > ul {
+        //     .nav-item {
+        //         font-size: calc(var(--t-sidebar-font-size) * 1);
+
+        //         .nav-link {
+        //             font-weight: 400 !important;
+
+        //             > i {
+        //                 display: flex;
+        //                 align-items: center;
+        //                 justify-content: center;
+        //                 text-align: center;
+        //             }
+        //         }
+        //     }
+        // }
+
+    // .nav-item {
+    //     font-size: var(--t-sidebar-font-size);
+
+    //     .nav-link {
+    //         padding: 0.3rem 0.5rem;
+    //         display: flex;
+    //         font-size: inherit !important;
+    //         font-weight: 400 !important;
+    //         color: var(--t-sidebar-text-color);
+    //         border-radius: 0;
+    //         margin-bottom: .2rem;
+
+    //         > .fa {
+    //             margin-top: 0.25em;
+    //         }
+
+    //         &:hover {
+    //             background-color: var(--t-sidebar-hover-bg-color);
+    //             color: var(--t-sidebar-hover-text-color);
+    //         }
+    //     }
+
+    //     &.active {
+    //         background-color: transparent !important;
+
+    //         > .nav-link {
+    //             background-color: var(--t-sidebar-active-bg-color);
+    //             color: var(--t-sidebar-active-text-color);
+    //             border-left: var(--t-sidebar-active-border-color) solid var(--t-sidebar-active-border-width);
+    //             padding-left: calc(0.5rem - var(--t-sidebar-active-border-width));
+    //         }
+    //     }
+
+    //     .sub-menu {
+    //         background-color: transparent !important;
+    //         padding-left: 0;
+    //         list-style: none;
+
+    //         > .nav-item {
+    //             margin: 0;
+    //             > .nav-link {
+    //                 padding-left: 1.5rem;
+    //             }
+    //         }
+    //     }
+
+    //     // Items after the split are pushed to the bottom of the sidebar
+    //     &.menu-item-is-split {
+    //         margin-top: 1rem;
+
+    //         @include bp.up(sm) {
+    //             margin-top: auto;
+    //         }
+
+    //         .nav-link,
+    //         ~ .nav-item .nav-link {
+    //             font-weight: bold !important;
+    //             font-size: calc(var(--t-sidebar-font-size) * 0.9) !important;
+    //         }
+    //     }
+    // }
 }

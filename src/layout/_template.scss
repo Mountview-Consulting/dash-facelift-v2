@@ -1,7 +1,8 @@
 @use '../abstracts/breakpoints' as bp;
 
 // Default template — centred, max-width container
-body.page-template-default {
+body.page-template-default,
+body.page-template-restaurant {
     #mv-dash-content {
         @include bp.up(lg)   { max-width: 960px; }
         @include bp.up(xl)   { max-width: 1140px; }
@@ -11,5 +12,11 @@ body.page-template-default {
 
     #mv-dash-content .row:first-child + hr + .row {
         margin: 0 !important;
+    }
+}
+
+body.dash-reporting-form {
+    #mv-dash-content {
+        max-width: 960px;
     }
 }

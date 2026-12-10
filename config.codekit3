@@ -482,6 +482,18 @@
       "oS" : 0,
       "pg" : 0
     },
+    "\/src\/components\/_trend.scss" : {
+      "aP" : 0,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/src\/components\/_trend.css",
+      "oF" : 0,
+      "oS" : 0,
+      "pg" : 0
+    },
     "\/src\/components\/index.scss" : {
       "aP" : 0,
       "co" : 0,

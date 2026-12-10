@@ -65,7 +65,9 @@ $btn-colors: (
     @include btn.variant(
         $bg: var(--white), $border: var(--t-input-border-color), $text: var(--t-color-base-dark),
         $hover-bg: var(--t-color-gray-100), $hover-border: var(--t-input-border-color),
-        $active-bg: var(--primary), $active-text: var(--white),
+        // Selected = the nav pill colours, so button groups match the pill bars
+        $active-bg: var(--t-nav-pills-active-bg-color), $active-text: var(--t-nav-pills-active-text-color),
+        $active-border: var(--t-nav-pills-active-bg-color),
         $ring: 0 0 0 .2rem var(--t-input-focus-ring-color)   // the same ring as the inputs
     );
 }

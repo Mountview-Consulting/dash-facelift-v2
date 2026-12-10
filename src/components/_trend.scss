@@ -1,0 +1,97 @@
+// ==========================================================================
+// Trend value: inline indicator, arrow via ::before (Font Awesome 4)
+// Colours come from CSS custom properties and are darkened in the browser
+// Usage: <span class="trend trend-success">12.4%</span>
+// ==========================================================================
+
+@use "sass:map";
+
+// Source colours: your CSS variables
+$trend-color-success: var(--success) !default;
+$trend-color-warning: var(--warning) !default;
+$trend-color-danger:  var(--danger) !default;
+$trend-color-muted:   var(--text-muted, #6c757d) !default;  // fallback if not defined
+
+// Darkening for text contrast (share of black mixed in)
+$trend-darken-success: 20% !default;
+$trend-darken-warning: 45% !default;  // yellow needs the most to be readable as text
+$trend-darken-danger:  10% !default;
+
+// Font Awesome 4 glyphs
+$fa-caret-up:   "\f0d8";
+$fa-caret-down: "\f0d7";
+$fa-minus:      "\f068";
+
+// Settings
+$trend-font-size:           0.875em !default;  // relative, so it scales with surrounding text
+$trend-font-weight:         600 !default;
+$trend-gap:                 0.3em !default;
+$trend-icon-font:           "FontAwesome" !default;
+$trend-icon-size:           0.9em !default;
+$trend-neutral-icon-size:   0.6em !default;    // smaller minus for neutral
+$trend-neutral-icon-offset: -0.15em !default;  // nudges it to the middle of the digits
+
+// Darkens a colour (including a CSS variable) in the browser by mixing in black
+@function trend-darken($color, $amount) {
+  @return color-mix(in srgb, #{$color}, black #{$amount});
+}
+
+// State map: name → (colour, icon)
+$trend-states: (
+  "success": (color: trend-darken($trend-color-success, $trend-darken-success), icon: $fa-caret-up),
+  "warning": (color: trend-darken($trend-color-warning, $trend-darken-warning), icon: $fa-caret-down),
+  "danger":  (color: trend-darken($trend-color-danger,  $trend-darken-danger),  icon: $fa-caret-down),
+  "neutral": (color: $trend-color-muted,                                          icon: $fa-minus),
+) !default;
+
+// Base
+.trend {
+  --trend-color: #{$trend-color-muted};
+  --trend-icon: "#{$fa-minus}";
+
+  display: inline-flex;
+  align-items: baseline;
+  gap: $trend-gap;
+  font-size: $trend-font-size;
+  font-weight: $trend-font-weight;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--trend-color);
+
+  &::before {
+    content: var(--trend-icon);
+    font-family: $trend-icon-font;
+    font-weight: normal;   // FA4 has one weight; stops faux-bold
+    font-style: normal;
+    font-size: $trend-icon-size;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  // Optional context label, e.g. "vs LW"
+  small {
+    font-size: 0.85em;
+    font-weight: 400;
+    color: #{$trend-color-muted};
+  }
+}
+
+// States
+@each $name, $state in $trend-states {
+  .trend-#{$name} {
+    --trend-color: #{map.get($state, color)};
+    --trend-icon: "#{map.get($state, icon)}";
+  }
+}
+
+// Neutral sizing tweak
+.trend-neutral::before {
+  font-size: $trend-neutral-icon-size;
+  position: relative;
+  top: $trend-neutral-icon-offset;
+}
+
+// Direction overrides, for metrics where "up" is bad (e.g. fraud flags)
+.trend-up   { --trend-icon: "#{$fa-caret-up}"; }
+.trend-down { --trend-icon: "#{$fa-caret-down}"; }
