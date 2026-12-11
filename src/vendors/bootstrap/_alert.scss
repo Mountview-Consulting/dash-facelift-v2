@@ -1,0 +1,52 @@
+// =============================================================================
+// Bootstrap 4 — alert
+// -----------------------------------------------------------------------------
+// Soft tint alerts. Bootstrap bakes a pastel background, border and text into
+// each .alert-* rule; these replace them (same selectors, loaded later) with
+// versions mixed from one colour, Bootstrap's :root variable (--success,
+// --danger…). A brand that changes --danger gets matching danger alerts.
+//
+// How strong each mix is comes from --t-alert-* tokens (_defaults.scss).
+// =============================================================================
+
+// Colour name → how much black to mix into its text. Light colours need more
+// to stay readable; warning (yellow) and light are the ones to watch.
+$alert-colors: (
+    primary:   var(--t-alert-text-mix),
+    secondary: var(--t-alert-text-mix),
+    success:   var(--t-alert-text-mix),
+    info:      var(--t-alert-text-mix),
+    warning:   var(--t-alert-warning-text-mix),
+    danger:    var(--t-alert-text-mix),
+    light:     var(--t-alert-warning-text-mix),
+    dark:      var(--t-alert-text-mix),
+);
+
+.alert {
+    border-radius: var(--t-alert-border-radius);
+}
+
+@each $name, $text-mix in $alert-colors {
+    $base: var(--#{$name});
+
+    .alert-#{$name} {
+        // Text is set first; the heading, link and <hr> are mixed from it
+        --t-alert-text: color-mix(in srgb, #{$base}, #000 #{$text-mix});
+
+        color: var(--t-alert-text);
+        background-color: color-mix(in srgb, #{$base} var(--t-alert-bg-mix), #fff);
+        border-color: color-mix(in srgb, #{$base} var(--t-alert-border-mix), #fff);
+
+        hr {
+            border-top-color: color-mix(in srgb, #{$base} var(--t-alert-border-mix), #fff);
+        }
+
+        .alert-link {
+            color: color-mix(in srgb, var(--t-alert-text), #000 25%);
+        }
+    }
+}
+
+.alert-heading {
+    color: inherit;
+}

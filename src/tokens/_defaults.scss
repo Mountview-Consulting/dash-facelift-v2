@@ -75,6 +75,16 @@ $chart-div: (#b2182b, #d6604d, #f4a582, #fddbc7, #f7f7f7, #d1e5f0, #92c5de, #439
     --t-input-focus-border-color: color-mix(in srgb, var(--primary), #fff 50%);
     --t-input-focus-ring-color:   color-mix(in srgb, var(--primary) 25%, transparent);
 
+    // ── Alerts ──────────────────────────────────────────────────────────────
+    // Soft tints of each alert's own colour (--success, --danger…): how much of
+    // it goes into the background and border, and how much black darkens it
+    // for the text. Warning and light are pale, so their text gets more black.
+    --t-alert-bg-mix:           12%;
+    --t-alert-border-mix:       30%;
+    --t-alert-text-mix:         45%;
+    --t-alert-warning-text-mix: 65%;
+    --t-alert-border-radius:    .25rem;
+
     // ── Nav pills ───────────────────────────────────────────────────────────
     --t-nav-pills-active-bg-color:   var(--primary);
     --t-nav-pills-active-text-color: #fff;
