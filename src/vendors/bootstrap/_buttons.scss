@@ -86,3 +86,8 @@ $btn-colors: (
     &.btn-sm { --btn-icon-size: 1.9375rem; font-size: 75%; } // 31px
     &.btn-xs { --btn-icon-size: 1.4375rem; font-size: 70%; } // 23px
 }
+
+.btn.disabled, 
+.btn:disabled {
+    opacity: .5;
+}
