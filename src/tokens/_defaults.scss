@@ -56,6 +56,24 @@ $chart-div: (#b2182b, #d6604d, #f4a582, #fddbc7, #f7f7f7, #d1e5f0, #92c5de, #439
     --t-display-weight:      800;   // Dash's, not Bootstrap's 300
     --t-display-line-height: 1.2;
 
+    // ── Headings ────────────────────────────────────────────────────────────
+    // A subtle scale for a dashboard, not a website: small steps, set apart
+    // as much by weight as by size. Replaces dash-core's theme.css, whose last
+    // heading rule makes h1–h5 all 1rem. One h1 per page, the page title
+    // (dash-theme-patch's page-heading.php); h2 a section; h3 a sub-section or
+    // panel; h4–h6 minor headings, at body size and told apart by weight
+    --t-h1-size:             1.25rem;
+    --t-h2-size:             1.125rem;
+    --t-h1-size-mobile:      1.125rem;  // below md: only h1 and h2 shrink,
+    --t-h2-size-mobile:      1.05rem;   // the rest are already near body size
+    --t-h3-size:             1rem;
+    --t-h4-size:             0.95rem;   // the body's size
+    --t-h1-weight:           700;
+    --t-h2-weight:           700;
+    --t-h3-weight:           600;
+    --t-h4-weight:           600;       // h4–h6
+    --t-heading-line-height: 1.25;
+
     // ── Placeholder (loading) ───────────────────────────────────────────────
     // One fixed colour everywhere, instead of BS5's currentcolor (which made
     // placeholders green in .text-success, white on dark…).

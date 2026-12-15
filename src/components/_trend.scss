@@ -23,15 +23,15 @@ $fa-caret-down: "\f0d7";
 $fa-minus:      "\f068";
 
 // Settings
-$trend-font-size:           1rem !default;     // fixed: the base font size, wherever it sits
+$trend-font-size:           0.92rem !default;  // fixed: just under the base font, so it doesn't look bigger than the text beside it
 $trend-font-weight:         600 !default;
 $trend-gap:                 0.3em !default;
 $trend-icon-font:           "FontAwesome" !default;
 $trend-icon-size:           0.9em !default;
 $trend-neutral-icon-size:   0.6em !default;    // smaller minus for neutral
 $trend-neutral-icon-offset: -0.15em !default;  // nudges it to the middle of the digits
-$trend-sm-font-size:        0.875rem !default; // same as .small: dense tables, compact cards
-$trend-lg-font-size:        var(--t-display-4-size) !default;  // hero cards
+$trend-sm-font-size:        0.795rem !default; // just under .small: dense tables, compact cards
+$trend-lg-font-size:        calc(var(--t-display-4-size) - 0.08rem) !default;  // hero cards
 $trend-lg-gap:              0.35em !default;
 
 // Darkens a colour (including a CSS variable) in the browser by mixing in black
@@ -104,7 +104,7 @@ $trend-states: (
   top: $trend-neutral-icon-offset;
 }
 
-// Sizes: small, default (the base font) and large. Fixed, so a trend is the
+// Sizes: small, default (just under the base font) and large. Fixed, so a trend is the
 // same size wherever it sits; the caret, gap and <small> label scale with it
 // Usage: <span class="trend trend-success trend-sm">4.2%</span>
 //        <span class="trend trend-success trend-lg">4.2% <small>vs LY</small></span>

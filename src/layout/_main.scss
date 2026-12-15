@@ -24,8 +24,41 @@
 }
 
 #mv-dash-content {
+    // dash-core's own page title: an h2 the theme won't let us change, so it
+    // gets the h1 size here. Pages that opt into dash-theme-patch's page heading
+    // (adtp_use_custom_page_heading) get a real h1 instead
     > .row > h2 {
         margin-bottom: 0;
+        font-size: var(--t-h1-size);
+        font-weight: var(--t-h1-weight);
+
+        @include bp.down(md) {
+            font-size: var(--t-h1-size-mobile);
+        }
+    }
+
+    // Below md a long page title ends in an ellipsis rather than wrapping under
+    // its icon: the breadcrumb above still shows it in full. Both kinds of page
+    // title: the theme's own h2, and dash-theme-patch's h1 (min-width: 0 on its
+    // column lets the flex item shrink below its text's width)
+    @include bp.down(md) {
+        > .row > h2,
+        .page-header-content h1 {
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .page-header-content > .col {
+            min-width: 0;
+        }
+
+        // The theme's row has Bootstrap's -15px right margin and no padding on
+        // that side, so without this the ellipsis runs past the rule below it
+        > .row > h2 {
+            padding-right: 15px;
+        }
     }
 
     > hr {

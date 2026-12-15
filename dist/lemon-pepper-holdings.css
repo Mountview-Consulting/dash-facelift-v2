@@ -16,6 +16,17 @@
   --t-display-7-size: 1.2rem;
   --t-display-weight: 800;
   --t-display-line-height: 1.2;
+  --t-h1-size: 1.25rem;
+  --t-h2-size: 1.125rem;
+  --t-h1-size-mobile: 1.125rem;
+  --t-h2-size-mobile: 1.05rem;
+  --t-h3-size: 1rem;
+  --t-h4-size: 0.95rem;
+  --t-h1-weight: 700;
+  --t-h2-weight: 700;
+  --t-h3-weight: 600;
+  --t-h4-weight: 600;
+  --t-heading-line-height: 1.25;
   --t-placeholder-bg-color: var(--gray);
   --t-link-color: var(--primary);
   --t-link-hover-color: color-mix(in srgb, var(--t-link-color), #000 30%);
@@ -83,6 +94,40 @@
   --t-chart-div-7: #92c5de;
   --t-chart-div-8: #4393c3;
   --t-chart-div-9: #2166ac;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  line-height: var(--t-heading-line-height);
+}
+
+h1, .h1 {
+  font-size: var(--t-h1-size);
+  font-weight: var(--t-h1-weight);
+}
+
+h2, .h2 {
+  font-size: var(--t-h2-size);
+  font-weight: var(--t-h2-weight);
+}
+
+@media (max-width: 767.98px) {
+  h1, .h1 {
+    font-size: var(--t-h1-size-mobile);
+  }
+  h2, .h2 {
+    font-size: var(--t-h2-size-mobile);
+  }
+}
+h3, .h3 {
+  font-size: var(--t-h3-size);
+  font-weight: var(--t-h3-weight);
+}
+
+h4, h5, h6,
+.h4, .h5, .h6 {
+  font-size: var(--t-h4-size);
+  font-weight: var(--t-h4-weight);
 }
 
 .eyebrow {
@@ -328,6 +373,28 @@ header > .navbar > .flex-grow-1 a {
 
 #mv-dash-content > .row > h2 {
   margin-bottom: 0;
+  font-size: var(--t-h1-size);
+  font-weight: var(--t-h1-weight);
+}
+@media (max-width: 767.98px) {
+  #mv-dash-content > .row > h2 {
+    font-size: var(--t-h1-size-mobile);
+  }
+}
+@media (max-width: 767.98px) {
+  #mv-dash-content > .row > h2,
+  #mv-dash-content .page-header-content h1 {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #mv-dash-content .page-header-content > .col {
+    min-width: 0;
+  }
+  #mv-dash-content > .row > h2 {
+    padding-right: 15px;
+  }
 }
 #mv-dash-content > hr {
   margin-bottom: 0;
@@ -2047,7 +2114,7 @@ button.bg-dark:focus {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3em;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -2100,11 +2167,11 @@ button.bg-dark:focus {
 }
 
 .trend-sm {
-  font-size: 0.875rem;
+  font-size: 0.795rem;
 }
 
 .trend-lg {
-  font-size: var(--t-display-4-size);
+  font-size: calc(var(--t-display-4-size) - 0.08rem);
   gap: 0.35em;
 }
 
