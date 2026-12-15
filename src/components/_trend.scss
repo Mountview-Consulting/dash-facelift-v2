@@ -23,31 +23,42 @@ $fa-caret-down: "\f0d7";
 $fa-minus:      "\f068";
 
 // Settings
-$trend-font-size:           0.875em !default;  // relative, so it scales with surrounding text
+$trend-font-size:           1rem !default;     // fixed: the base font size, wherever it sits
 $trend-font-weight:         600 !default;
 $trend-gap:                 0.3em !default;
 $trend-icon-font:           "FontAwesome" !default;
 $trend-icon-size:           0.9em !default;
 $trend-neutral-icon-size:   0.6em !default;    // smaller minus for neutral
 $trend-neutral-icon-offset: -0.15em !default;  // nudges it to the middle of the digits
+$trend-sm-font-size:        0.875rem !default; // same as .small: dense tables, compact cards
+$trend-lg-font-size:        var(--t-display-4-size) !default;  // hero cards
+$trend-lg-gap:              0.35em !default;
 
 // Darkens a colour (including a CSS variable) in the browser by mixing in black
 @function trend-darken($color, $amount) {
   @return color-mix(in srgb, #{$color}, black #{$amount});
 }
 
-// State map: name → (colour, icon)
+// What screen readers say for each icon: the glyph means nothing read out, and
+// a trend with an icon carries no sign, so the icon has to say which way.
+// Trailing space, so it isn't run into the number
+$trend-alt-up:      "up " !default;
+$trend-alt-down:    "down " !default;
+$trend-alt-neutral: "no change " !default;
+
+// State map: name → (colour, icon, alt text)
 $trend-states: (
-  "success": (color: trend-darken($trend-color-success, $trend-darken-success), icon: $fa-caret-up),
-  "warning": (color: trend-darken($trend-color-warning, $trend-darken-warning), icon: $fa-caret-down),
-  "danger":  (color: trend-darken($trend-color-danger,  $trend-darken-danger),  icon: $fa-caret-down),
-  "neutral": (color: $trend-color-muted,                                          icon: $fa-minus),
+  "success": (color: trend-darken($trend-color-success, $trend-darken-success), icon: $fa-caret-up,   alt: $trend-alt-up),
+  "warning": (color: trend-darken($trend-color-warning, $trend-darken-warning), icon: $fa-caret-down, alt: $trend-alt-down),
+  "danger":  (color: trend-darken($trend-color-danger,  $trend-darken-danger),  icon: $fa-caret-down, alt: $trend-alt-down),
+  "neutral": (color: $trend-color-muted,                                          icon: $fa-minus,      alt: $trend-alt-neutral),
 ) !default;
 
 // Base
 .trend {
   --trend-color: #{$trend-color-muted};
   --trend-icon: "#{$fa-minus}";
+  --trend-icon-alt: "#{$trend-alt-neutral}";
 
   display: inline-flex;
   align-items: baseline;
@@ -60,7 +71,7 @@ $trend-states: (
   color: var(--trend-color);
 
   &::before {
-    content: var(--trend-icon);
+    content: var(--trend-icon) / var(--trend-icon-alt);
     font-family: $trend-icon-font;
     font-weight: normal;   // FA4 has one weight; stops faux-bold
     font-style: normal;
@@ -82,6 +93,7 @@ $trend-states: (
   .trend-#{$name} {
     --trend-color: #{map.get($state, color)};
     --trend-icon: "#{map.get($state, icon)}";
+    --trend-icon-alt: "#{map.get($state, alt)}";
   }
 }
 
@@ -92,6 +104,27 @@ $trend-states: (
   top: $trend-neutral-icon-offset;
 }
 
+// Sizes: small, default (the base font) and large. Fixed, so a trend is the
+// same size wherever it sits; the caret, gap and <small> label scale with it
+// Usage: <span class="trend trend-success trend-sm">4.2%</span>
+//        <span class="trend trend-success trend-lg">4.2% <small>vs LY</small></span>
+.trend-sm {
+  font-size: $trend-sm-font-size;
+}
+
+.trend-lg {
+  font-size: $trend-lg-font-size;
+  gap: $trend-lg-gap;
+}
+
+// No icon, for when the text already says which way (+4.2%) or it's a score
+// rather than a movement (93% of target). Keep a sign or label: colour alone
+// isn't enough for colour-blind users. No ::before also means no gap
+// Usage: <span class="trend trend-danger trend-no-icon">-1.8%</span>
+.trend-no-icon::before {
+  content: none;
+}
+
 // Direction overrides, for metrics where "up" is bad (e.g. fraud flags)
-.trend-up   { --trend-icon: "#{$fa-caret-up}"; }
-.trend-down { --trend-icon: "#{$fa-caret-down}"; }
+.trend-up   { --trend-icon: "#{$fa-caret-up}";   --trend-icon-alt: "#{$trend-alt-up}"; }
+.trend-down { --trend-icon: "#{$fa-caret-down}"; --trend-icon-alt: "#{$trend-alt-down}"; }

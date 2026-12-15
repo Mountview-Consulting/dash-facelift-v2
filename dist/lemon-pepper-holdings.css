@@ -2043,10 +2043,11 @@ button.bg-dark:focus {
 .trend {
   --trend-color: var(--text-muted, #6c757d);
   --trend-icon: "";
+  --trend-icon-alt: "no change ";
   display: inline-flex;
   align-items: baseline;
   gap: 0.3em;
-  font-size: 0.875em;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -2054,7 +2055,7 @@ button.bg-dark:focus {
   color: var(--trend-color);
 }
 .trend::before {
-  content: var(--trend-icon);
+  content: var(--trend-icon)/var(--trend-icon-alt);
   font-family: "FontAwesome";
   font-weight: normal;
   font-style: normal;
@@ -2071,21 +2072,25 @@ button.bg-dark:focus {
 .trend-success {
   --trend-color: color-mix(in srgb, var(--success), black 20%);
   --trend-icon: "";
+  --trend-icon-alt: "up ";
 }
 
 .trend-warning {
   --trend-color: color-mix(in srgb, var(--warning), black 45%);
   --trend-icon: "";
+  --trend-icon-alt: "down ";
 }
 
 .trend-danger {
   --trend-color: color-mix(in srgb, var(--danger), black 10%);
   --trend-icon: "";
+  --trend-icon-alt: "down ";
 }
 
 .trend-neutral {
   --trend-color: var(--text-muted, #6c757d);
   --trend-icon: "";
+  --trend-icon-alt: "no change ";
 }
 
 .trend-neutral::before {
@@ -2094,12 +2099,27 @@ button.bg-dark:focus {
   top: -0.15em;
 }
 
+.trend-sm {
+  font-size: 0.875rem;
+}
+
+.trend-lg {
+  font-size: var(--t-display-4-size);
+  gap: 0.35em;
+}
+
+.trend-no-icon::before {
+  content: none;
+}
+
 .trend-up {
   --trend-icon: "";
+  --trend-icon-alt: "up ";
 }
 
 .trend-down {
   --trend-icon: "";
+  --trend-icon-alt: "down ";
 }
 
 .border-style-dashed {
@@ -2794,4 +2814,5 @@ button.bg-dark:focus {
   --success: var(--brand-opal-us);
   --danger: var(--brand-flavour-original);
   --warning: var(--brand-flavour-lemon-pepper);
+  --orange: var(--brand-flavour-mango-habanero);
 }
