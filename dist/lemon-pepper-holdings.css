@@ -2175,6 +2175,10 @@ button.bg-dark:focus {
   gap: 0.35em;
 }
 
+tfoot .trend {
+  font-weight: inherit;
+}
+
 .trend-no-icon::before {
   content: none;
 }

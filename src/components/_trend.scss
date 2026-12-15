@@ -117,6 +117,12 @@ $trend-states: (
   gap: $trend-lg-gap;
 }
 
+// In a table's total row: take the row's weight (bold), so a total's trend
+// doesn't look lighter than the figures beside it. Size and colour unchanged
+tfoot .trend {
+  font-weight: inherit;
+}
+
 // No icon, for when the text already says which way (+4.2%) or it's a score
 // rather than a movement (93% of target). Keep a sign or label: colour alone
 // isn't enough for colour-blind users. No ::before also means no gap
