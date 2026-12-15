@@ -1466,6 +1466,7 @@ button.bg-dark:focus {
 }
 .nav-tabs .nav-link {
   color: var(--t-nav-tabs-link-color);
+  background-color: transparent;
 }
 .nav-tabs .nav-link:hover, .nav-tabs .nav-link:focus {
   color: var(--t-nav-tabs-link-hover-color);

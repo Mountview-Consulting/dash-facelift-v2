@@ -41,6 +41,10 @@
 
     .nav-link {
         color: var(--t-nav-tabs-link-color);
+        // Tabs are <button>s (Bootstrap 4.6's markup), but the theme bundles an older
+        // Bootstrap 4 that doesn't reset them: without this they keep the browser's
+        // grey button background. Bootstrap 4.6's own rule
+        background-color: transparent;
 
         &:hover,
         &:focus {
