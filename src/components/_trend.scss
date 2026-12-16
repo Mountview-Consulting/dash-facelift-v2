@@ -28,8 +28,6 @@ $trend-font-weight:         500 !default;
 $trend-gap:                 0.3em !default;
 $trend-icon-font:           "FontAwesome" !default;
 $trend-icon-size:           0.9em !default;
-$trend-neutral-icon-size:   0.6em !default;    // smaller minus for neutral
-$trend-neutral-icon-offset: -0.15em !default;  // nudges it to the middle of the digits
 $trend-sm-font-size:        0.795rem !default; // just under .small: dense tables, compact cards
 $trend-lg-font-size:        calc(var(--t-display-4-size) - 0.08rem) !default;  // hero cards
 $trend-lg-gap:              0.35em !default;
@@ -97,11 +95,12 @@ $trend-states: (
   }
 }
 
-// Neutral sizing tweak
-.trend-neutral::before {
-  font-size: $trend-neutral-icon-size;
-  position: relative;
-  top: $trend-neutral-icon-offset;
+// Neutral (and a trend with no state): no icon by default. A dash beside a number reads as a
+// minus sign ("– 0.0 pts"), so where a dash is wanted, put "–" in the element itself
+// (Darren, 16 Dec 2026). A direction override (trend-up / trend-down) still draws its caret.
+// No ::before also means no gap
+.trend:not(.trend-success):not(.trend-warning):not(.trend-danger):not(.trend-up):not(.trend-down)::before {
+  content: none;
 }
 
 // Sizes: small, default (just under the base font) and large. Fixed, so a trend is the

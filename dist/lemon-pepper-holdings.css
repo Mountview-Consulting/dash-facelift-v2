@@ -2161,10 +2161,8 @@ button.bg-dark:focus {
   --trend-icon-alt: "no change ";
 }
 
-.trend-neutral::before {
-  font-size: 0.6em;
-  position: relative;
-  top: -0.15em;
+.trend:not(.trend-success):not(.trend-warning):not(.trend-danger):not(.trend-up):not(.trend-down)::before {
+  content: none;
 }
 
 .trend-sm {
