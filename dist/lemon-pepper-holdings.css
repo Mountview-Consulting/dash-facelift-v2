@@ -72,6 +72,10 @@
   --t-sidebar-active-border-color: transparent;
   --t-sidebar-active-border-width: 0px;
   --t-main-bg-color: var(--t-color-base-light);
+  --t-chart-text-color: var(--t-text-muted-color);
+  --t-chart-axis-color: var(--t-color-gray-200);
+  --t-chart-grid-color: var(--t-color-gray-100);
+  --t-chart-guide-color: var(--t-color-gray-300);
   --t-chart-cat-1: #1f77b4;
   --t-chart-cat-2: #ff7f0e;
   --t-chart-cat-3: #2ca02c;

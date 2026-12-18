@@ -156,6 +156,15 @@ $chart-div: (#b2182b, #d6604d, #f4a582, #fddbc7, #f7f7f7, #d1e5f0, #92c5de, #439
     --t-main-bg-color: var(--t-color-base-light);
 
     // ── Charts ──────────────────────────────────────────────────────────────
+    // The greys around the data (d3 charts in the reporting plugins): the
+    // axis labels, the axis lines, the grid lines behind the data, and the
+    // guide line that follows the pointer. The data's colours are the
+    // palettes below; a comparison is --orange
+    --t-chart-text-color:  var(--t-text-muted-color);
+    --t-chart-axis-color:  var(--t-color-gray-200);
+    --t-chart-grid-color:  var(--t-color-gray-100);
+    --t-chart-guide-color: var(--t-color-gray-300);
+
     @include chart-palette(cat, $chart-cat);
     @include chart-palette(seq, $chart-seq);
     @include chart-palette(div, $chart-div);
