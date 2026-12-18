@@ -103,6 +103,17 @@ $chart-div: (#b2182b, #d6604d, #f4a582, #fddbc7, #f7f7f7, #d1e5f0, #92c5de, #439
     --t-alert-warning-text-mix: 65%;
     --t-alert-border-radius:    .25rem;
 
+    // ── Progress ────────────────────────────────────────────────────────────
+    // The track behind the bar. The bar itself is --primary.
+    --t-progress-bg-color:      var(--t-color-gray-200);
+    --t-progress-height:        1rem;
+    --t-progress-border-radius: .25rem;
+    // Marker: a line at another value (a comparison, a target). Orange is the
+    // date picker's comparison colour; a bg-* class on the marker overrides it.
+    --t-progress-marker-color:    var(--orange);
+    --t-progress-marker-width:    3px;
+    --t-progress-marker-overhang: 3px;   // how far it sticks out above and below the track
+
     // ── Nav pills ───────────────────────────────────────────────────────────
     --t-nav-pills-active-bg-color:   var(--primary);
     --t-nav-pills-active-text-color: #fff;

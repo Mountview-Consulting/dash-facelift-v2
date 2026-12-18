@@ -1,0 +1,61 @@
+// =============================================================================
+// Bootstrap 4 — progress
+// -----------------------------------------------------------------------------
+// Same idea as _buttons.scss and _badge.scss: Bootstrap bakes its colours and
+// sizes into .progress and .progress-bar, so these replace them (same
+// selectors, loaded later). The bar reads Bootstrap's :root variable
+// (--primary); the track reads --t-progress-* tokens (_defaults.scss). A
+// coloured bar (progress-bar bg-success…) already follows the brand through
+// _colors.scss.
+// =============================================================================
+
+.progress {
+    height: var(--t-progress-height);
+    background-color: var(--t-progress-bg-color);
+    border-radius: var(--t-progress-border-radius);
+}
+
+.progress-bar {
+    background-color: var(--primary);
+}
+
+// -- Marker (extension) -------------------------------------------------------
+// A line at another value, such as the comparison period's share or a target.
+// .progress clips its contents (overflow: hidden, for the rounded corners), so
+// the marker sits beside it in a wrapper, which is the same width as the track:
+// left: n% lines up with the bar's width: n%. Orange by default
+// (--t-progress-marker-color); a bg-* class changes it.
+//
+//   <div class="progress-marked">
+//     <div class="progress">
+//       <div class="progress-bar" style="width: 91.5%"></div>
+//     </div>
+//     <span class="progress-marker" style="left: 90.3%"></span>
+//   </div>
+//
+// The marker is decorative: say its value in text too (a tooltip or label).
+// .progress-marker-key is the same line for a legend.
+
+.progress-marked {
+    position: relative;
+}
+
+.progress-marker {
+    position: absolute;
+    top: calc(-1 * var(--t-progress-marker-overhang));
+    bottom: calc(-1 * var(--t-progress-marker-overhang));
+    width: var(--t-progress-marker-width);
+    transform: translateX(-50%);   // centred on its value
+    border-radius: 1px;
+    background-color: var(--t-progress-marker-color);
+    pointer-events: none;
+}
+
+.progress-marker-key {
+    display: inline-block;
+    width: var(--t-progress-marker-width);
+    height: .75em;
+    border-radius: 1px;
+    vertical-align: -.05em;
+    background-color: var(--t-progress-marker-color);
+}

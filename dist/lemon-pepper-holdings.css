@@ -38,6 +38,12 @@
   --t-alert-text-mix: 45%;
   --t-alert-warning-text-mix: 65%;
   --t-alert-border-radius: .25rem;
+  --t-progress-bg-color: var(--t-color-gray-200);
+  --t-progress-height: 1rem;
+  --t-progress-border-radius: .25rem;
+  --t-progress-marker-color: var(--orange);
+  --t-progress-marker-width: 3px;
+  --t-progress-marker-overhang: 3px;
   --t-nav-pills-active-bg-color: var(--primary);
   --t-nav-pills-active-text-color: #fff;
   --t-nav-tabs-bg-color: transparent;
@@ -1542,6 +1548,40 @@ button.bg-dark:focus {
 .nav-pills.nav-sm > .nav-item:last-child > :is(button.nav-link, .btn) {
   border-top-right-radius: 0.2rem;
   border-bottom-right-radius: 0.2rem;
+}
+
+.progress {
+  height: var(--t-progress-height);
+  background-color: var(--t-progress-bg-color);
+  border-radius: var(--t-progress-border-radius);
+}
+
+.progress-bar {
+  background-color: var(--primary);
+}
+
+.progress-marked {
+  position: relative;
+}
+
+.progress-marker {
+  position: absolute;
+  top: calc(-1 * var(--t-progress-marker-overhang));
+  bottom: calc(-1 * var(--t-progress-marker-overhang));
+  width: var(--t-progress-marker-width);
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background-color: var(--t-progress-marker-color);
+  pointer-events: none;
+}
+
+.progress-marker-key {
+  display: inline-block;
+  width: var(--t-progress-marker-width);
+  height: 0.75em;
+  border-radius: 1px;
+  vertical-align: -0.05em;
+  background-color: var(--t-progress-marker-color);
 }
 
 .display-1, .display-2, .display-3, .display-4,
