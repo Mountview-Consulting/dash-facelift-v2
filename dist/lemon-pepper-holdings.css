@@ -7,6 +7,8 @@
   --t-color-gray-300: #b4b8bf;
   --t-color-gray-400: #9ba0aa;
   --t-text-muted-color: var(--gray);
+  --t-display-0-size: 7rem;
+  --t-display-0-size-mobile: 3.5rem;
   --t-display-1-size: 6rem;
   --t-display-2-size: 5.5rem;
   --t-display-3-size: 4.5rem;
@@ -1588,7 +1590,7 @@ button.bg-dark:focus {
   background-color: var(--t-progress-marker-color);
 }
 
-.display-1, .display-2, .display-3, .display-4,
+.display-0, .display-1, .display-2, .display-3, .display-4,
 .display-5, .display-6, .display-7 {
   font-weight: var(--t-display-weight);
   line-height: var(--t-display-line-height);
@@ -1596,32 +1598,76 @@ button.bg-dark:focus {
   letter-spacing: -0.03em;
 }
 
+.display-0 {
+  font-size: var(--t-display-0-size);
+}
+@media (max-width: 767.98px) {
+  .display-0 {
+    font-size: var(--t-display-0-size-mobile, var(--t-display-0-size));
+  }
+}
+
 .display-1 {
   font-size: var(--t-display-1-size);
+}
+@media (max-width: 767.98px) {
+  .display-1 {
+    font-size: var(--t-display-1-size-mobile, var(--t-display-1-size));
+  }
 }
 
 .display-2 {
   font-size: var(--t-display-2-size);
 }
+@media (max-width: 767.98px) {
+  .display-2 {
+    font-size: var(--t-display-2-size-mobile, var(--t-display-2-size));
+  }
+}
 
 .display-3 {
   font-size: var(--t-display-3-size);
+}
+@media (max-width: 767.98px) {
+  .display-3 {
+    font-size: var(--t-display-3-size-mobile, var(--t-display-3-size));
+  }
 }
 
 .display-4 {
   font-size: var(--t-display-4-size);
 }
+@media (max-width: 767.98px) {
+  .display-4 {
+    font-size: var(--t-display-4-size-mobile, var(--t-display-4-size));
+  }
+}
 
 .display-5 {
   font-size: var(--t-display-5-size);
+}
+@media (max-width: 767.98px) {
+  .display-5 {
+    font-size: var(--t-display-5-size-mobile, var(--t-display-5-size));
+  }
 }
 
 .display-6 {
   font-size: var(--t-display-6-size);
 }
+@media (max-width: 767.98px) {
+  .display-6 {
+    font-size: var(--t-display-6-size-mobile, var(--t-display-6-size));
+  }
+}
 
 .display-7 {
   font-size: var(--t-display-7-size);
+}
+@media (max-width: 767.98px) {
+  .display-7 {
+    font-size: var(--t-display-7-size-mobile, var(--t-display-7-size));
+  }
 }
 
 .selectize-input .item {
@@ -2871,6 +2917,7 @@ tfoot .trend {
   --t-link-color: var(--primary);
   --t-link-hover-color: var(--brand-ui-blue-dark);
   --t-text-muted-color: var(--brand-gray-600);
+  --t-display-0-size: 6rem;
   --t-display-1-size: 3rem;
   --t-display-2-size: 2.25rem;
   --t-display-3-size: 1.75rem;

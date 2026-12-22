@@ -42,10 +42,14 @@ $chart-div: (#b2182b, #d6604d, #f4a582, #fddbc7, #f7f7f7, #d1e5f0, #92c5de, #439
     --t-text-muted-color: var(--gray);   // Bootstrap's .text-muted grey (#6c757d)
 
     // ── Display (big numbers) ───────────────────────────────────────────────
-    // .display-1…7 sizes, plus weight and line-height for every .display-*.
+    // .display-0…7 sizes, plus weight and line-height for every .display-*.
     // Sizes 1–4 are Bootstrap's own values and 5–7 Dash's original extensions,
     // so a brand that sets nothing keeps the same sizes. The weight is not:
     // 800 is Dash's choice (Bootstrap's is a light 300).
+    // 0 is Dash's too, a step above Bootstrap's largest. Any size can also have
+    // a --t-display-N-size-mobile, used below md; without one it doesn't shrink.
+    --t-display-0-size:      7rem;
+    --t-display-0-size-mobile: 3.5rem;
     --t-display-1-size:      6rem;
     --t-display-2-size:      5.5rem;
     --t-display-3-size:      4.5rem;
